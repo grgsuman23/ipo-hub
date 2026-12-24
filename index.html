@@ -342,6 +342,7 @@ details.co .rows{border-top:1px solid var(--line)}
 .hero .v{font-size:52px;font-variation-settings:"wdth" 66;font-weight:750;letter-spacing:-.02em;line-height:.95;margin-top:6px}
 .hero .v small{font-size:20px;margin-right:6px;font-variation-settings:"wdth" 90}
 .hero .chg{margin-top:10px}
+.hero .mu{color:var(--hero-muted)!important}
 .hero .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin-top:16px;max-width:460px}
 .hero .meta b{font-size:18px;font-weight:700}
 .chart{position:relative;margin:18px -18px 0;touch-action:pan-y;cursor:crosshair}
@@ -417,7 +418,7 @@ const IC={
 
 /* ================= transport ================= */
 const DEFAULT_API='https://script.google.com/macros/s/AKfycbzDHBHyDzpZoTzg8AU0bddZJvRRmtJSBsNG6tK2_Hsg5_jIopyKCMBssCywzvqJbM0hGQ/exec';
-const APP_VERSION='3.1';
+const APP_VERSION='3.1.1';
 const CDSC_URL='https://iporesult.cdsc.com.np/';
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let API=LS.get('ipohub_api')||DEFAULT_API,PASS=LS.get('ipohub_pass')||'';
@@ -770,10 +771,10 @@ function renderPf(){
   const {A,sel,rowsAll,list,T,P,HASPREV}=pfModel(),{r,hist,url}=CACHE.pf,hasP=P.n>0,missing=P.total-P.n;
   const sorters={value:(a,b)=>b.value-a.value,day:(a,b)=>(b.dpct??-1e9)-(a.dpct??-1e9),ret:(a,b)=>(b.ret??-1e9)-(a.ret??-1e9),name:(a,b)=>String(a.scrip).localeCompare(b.scrip)};
   list.sort(sorters[PF_SORT]||sorters.value);
-  const movers=list.filter(s=>s.dpct!=null&&HASPREV).slice().sort((a,b)=>b.dpct-a.dpct);
+  const movers=list.filter(s=>s.dpct&&HASPREV).slice().sort((a,b)=>b.dpct-a.dpct);
   setBar('Portfolio','',
    `<div class="hero"><div class="sub">${plural(list.length,'scrip')}${FACC==='all'?' in '+plural(A.length,'account'):''}</div><div class="v"><small>Rs</small>${fmt(Math.round(T.value))}</div>
-    <div class="chg ${HASPREV?cl(T.chg):''}">${HASPREV?`${sg(Math.round(T.chg))} today (${pc(T.pct)})`:'Day change unavailable'}</div>
+    <div class="chg ${HASPREV?cl(T.chg):''}">${HASPREV?(T.chg?`${sg(Math.round(T.chg))} today (${pc(T.pct)})`:'No change today'):'Day change unavailable'}</div>
     <div class="meta"><div>Invested<b>${hasP?rs(Math.round(P.cost)):'–'}</b></div><div>Total gain<b class="${hasP?cl(P.pnl):''}">${hasP?sg(Math.round(P.pnl)):'–'}</b></div><div>Return<b class="${hasP?cl(P.pnl):''}">${hasP?pc(P.pct):'–'}</b></div></div>
     ${FACC==='all'?spark(hist):''}${accPick()}</div>`);
   const top=Math.max(1,...list.map(s=>s.value));
