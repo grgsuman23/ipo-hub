@@ -417,7 +417,7 @@ const IC={
 
 /* ================= transport ================= */
 const DEFAULT_API='https://script.google.com/macros/s/AKfycbzDHBHyDzpZoTzg8AU0bddZJvRRmtJSBsNG6tK2_Hsg5_jIopyKCMBssCywzvqJbM0hGQ/exec';
-const APP_VERSION='3.0';
+const APP_VERSION='3.1';
 const CDSC_URL='https://iporesult.cdsc.com.np/';
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let API=LS.get('ipohub_api')||DEFAULT_API,PASS=LS.get('ipohub_pass')||'';
@@ -433,6 +433,11 @@ async function rpc(fn,args){
   if(!j.ok){if(/passcode/i.test(j.error||''))throw new AuthError(j.error);throw new Error(j.error||'Unknown error')}
   return j.data}
 let CUR=0;
+/* one request that logs every account in; screens share it while it is running */
+let WARM_T=0,OLD=false;const ST_P={};
+function start(iss){const k=iss?1:0;if(ST_P[1]||ST_P[k])return ST_P[1]||ST_P[k];
+  return ST_P[k]=(async()=>{try{const d=await rpc('start',[!!iss]);ACC=d.accounts;ACC_T=WARM_T=Date.now();if(d.issues)CACHE.ipo={r:d.issues,t:Date.now()};save()}
+    catch(e){if(/Unknown function/.test(e.message))OLD=true;else throw e}finally{delete ST_P[k]}})()}
 const READ=new Set(['listAccounts','getIssues','getPortfolio','getSettings','getHistory','getWacc']);
 /* read-only calls from a screen you already left are dropped, so a slow screen never overwrites the one you opened */
 const run=(fn,...a)=>{const gen=CUR;return new Promise((res,rej)=>rpc(fn,a).then(v=>{if(READ.has(fn)&&gen!==CUR)return;res(v)},e=>{if(READ.has(fn)&&gen!==CUR)return;rej(e)}))};
@@ -505,6 +510,13 @@ let ACC=[],ACC_T=0,FACC=LS.get('ipohub_facc')||'all';
 const CACHE={};
 let VIEW=null,VIEW_T=0,VIEW_P=null,BUSY=false;
 let DEFERRED=null;
+/* last data is kept on this phone so the app opens straight away, then updates. Locking the app deletes it. */
+function save(){LS.set('ipohub_data',JSON.stringify({v:1,ACC,ipo:CACHE.ipo,pf:CACHE.pf,VIEW,VIEW_T}))}
+function forget(){LS.del('ipohub_data');VIEW=null;VIEW_T=0;for(const k in CACHE)delete CACHE[k];ACC=[];ACC_T=WARM_T=0}
+(function(){try{const d=JSON.parse(LS.get('ipohub_data')||'null');if(!d||d.v!==1||!PASS)return;const ok=t=>t&&Date.now()-t<7*864e5;
+  ACC=d.ACC||[];if(d.ipo&&ok(d.ipo.t))CACHE.ipo=d.ipo;if(d.pf&&ok(d.pf.t))CACHE.pf=d.pf;if(d.VIEW&&ok(d.VIEW_T)){VIEW=d.VIEW;VIEW_T=d.VIEW_T}}catch(e){}})();
+const dataT=()=>TAB==='res'||TAB==='dash'?(VIEW?VIEW_T:0):CACHE[TAB]?CACHE[TAB].t:0;
+const paint=()=>({ipo:()=>CACHE.ipo&&renderApply(),res:()=>VIEW&&renderResults(),dash:()=>VIEW&&renderStats(),pf:()=>CACHE.pf&&renderPf(),acc:()=>CACHE.acc&&renderAcc()}[TAB])();
 
 function shell(){
   $('#root').innerHTML=`<div class="app">
@@ -519,7 +531,7 @@ function shell(){
 function setBar(title,sub,hero){$('#title').textContent=title;$('#sub').innerHTML=sub||'';$('#hero').innerHTML=hero||''}
 function sw(k){if(k===TAB){window.scrollTo({top:0,behavior:'smooth'});return}TAB=k;LS.set('ipohub_tab',k);window.scrollTo(0,0);go()}
 function spin(on){const b=$('#rf');if(b)b.classList.toggle('spin',on)}
-async function refresh(){if(TAB==='res'||TAB==='dash'){VIEW=null;VIEW_P=null}delete CACHE[TAB];ACC_T=0;await go()}
+async function refresh(){if(TAB==='res'||TAB==='dash'){VIEW_T=0;VIEW_P=null}else if(CACHE[TAB])CACHE[TAB].t=0;ACC_T=0;await go()}
 
 async function go(){
   CUR++;const my=CUR;
@@ -529,18 +541,21 @@ async function go(){
   const T=TABS.find(t=>t[0]===TAB);setBar(T[0]==='ipo'?'Apply IPO':T[1],'','');
   const hasCache=(TAB==='res'||TAB==='dash')?VIEW:CACHE[TAB];
   if(!hasCache)$('#m').innerHTML=TAB==='pf'?`<div style="height:6px"></div>${skeleton(5)}`:skeleton(4);
-  spin(true);
+  spin(true);const had=!!hasCache&&ACC.length>0,since=dataT();
   try{
+    if(had)paint();
+    if(TAB!=='acc'&&!OLD&&Date.now()-since>60000&&(TAB==='ipo'||Date.now()-WARM_T>15*60000)){await start(TAB==='ipo');if(my!==CUR)return}
     if(!ACC_T||Date.now()-ACC_T>300000){ACC=await run('listAccounts');ACC_T=Date.now()}
     if(my!==CUR)return;
     if(FACC!=='all'&&!ACC.some(a=>a.label===FACC))FACC='all';
     await ({ipo:scrApply,res:scrResults,dash:scrStats,pf:scrPortfolio,acc:scrAccounts}[TAB])(my);
   }catch(e){
     if(my!==CUR)return;
-    if(e instanceof AuthError){PASS='';LS.del('ipohub_pass');login(e.message);return}
+    if(e instanceof AuthError){PASS='';LS.del('ipohub_pass');forget();login(e.message);return}
+    if(had&&hasCache){toast('Couldn’t update, showing your last data. '+e.message,'err');return}
     $('#m').innerHTML=note('err',esc(e.message),`<button class="sbtn" onclick="refresh()">${IC.refresh}Try again</button>`);
-  }finally{if(my===CUR)spin(false)}}
-window.addEventListener('unhandledrejection',e=>{if(e.reason instanceof AuthError){PASS='';LS.del('ipohub_pass');login(e.reason.message);return}toast(String(e.reason&&e.reason.message||e.reason),'err')});
+  }finally{if(my===CUR){spin(false);save()}}}
+window.addEventListener('unhandledrejection',e=>{if(e.reason instanceof AuthError){PASS='';LS.del('ipohub_pass');forget();login(e.reason.message);return}toast(String(e.reason&&e.reason.message||e.reason),'err')});
 
 /* account filter chips (Results + Portfolio) */
 const accPick=()=>ACC.length<2?'':`<button class="pick" onclick="pickAcc()"><span>${FACC==='all'?'All accounts':esc(FACC)}</span>${IC.chev}</button>`;
@@ -565,6 +580,8 @@ async function scrApply(my){
 const ELIG=a=>a==='apply'||a==='reapply'||a==='';
 const APPLIED=a=>a==='inProcess'||a==='edit';
 function renderApply(){
+  if(TAB!=='ipo')return;
+  const ticks=[...document.querySelectorAll('.ck:checked')].map(c=>c.dataset.i+'|'+c.value);
   const r=CACHE.ipo.r;ISSUES={};
   r.filter(x=>x.ok).forEach(x=>x.data.forEach(i=>{const m=ISSUES[i.companyShareId]=ISSUES[i.companyShareId]||{id:i.companyShareId,company:i.companyName,scrip:i.scrip,type:i.shareTypeName,group:i.shareGroupName,closes:i.issueCloseDate,acc:{},raw:{}};m.acc[x.label]=i.action||'';m.raw[x.label]=i}));
   const l=Object.values(ISSUES),c3={todo:0,done:0};
@@ -591,6 +608,7 @@ function renderApply(){
       ${done.length?`<details class="more"><summary>${done.length} already applied${CHEV}</summary>${mini(done)}</details>`:''}
       ${rest.length?`<details class="more"><summary>${rest.length} not available${CHEV}</summary>${mini(rest,why)}</details>`:''}</div>`}).join('')}</div>`
     :empty('No IPOs open right now','When a new issue opens for any of your accounts, it appears here.'));
+  document.querySelectorAll('.ck').forEach(c=>{if(ticks.includes(c.dataset.i+'|'+c.value))c.checked=true});
   l.forEach(i=>{kshow(i.id);cnt(i.id)})}
 async function rawSheet(id){const i=ISSUES[id];if(!i)return;
   const fields=Object.entries(i.raw).map(([lab,o])=>`<div class="sec">${esc(lab)}</div><div class="group kv">${Object.entries(o).filter(([k,v])=>v===null||typeof v!=='object').map(([k,v])=>`<div class="row"><span class="k">${esc(k)}</span><span class="val" style="font-weight:500;white-space:normal;word-break:break-all">${esc(v===null?'null':v)}</span></div>`).join('')}</div>`).join('');
@@ -889,7 +907,7 @@ async function doLogin(){
     const net=!(e instanceof AuthError)&&!/passcode/i.test(e.message);
     $('#lg_msg').innerHTML=esc(e.message)+(net?`<br><a href="${esc(u+(u.includes('?')?'&':'?')+'ping=1')}" target="_blank" rel="noopener" style="color:#fff">Test the connection</a> <span style="color:var(--hero-muted)">should show "ok":true without asking you to sign in.</span>`:'')}}
 async function logout(){const ok=await sheet({title:'Lock IPO Hub?',lead:'You’ll need the passcode to open it again on this phone.',actions:[{label:'Cancel'},{label:'Lock',kind:'btn-red',value:true}]});
-  if(!ok)return;PASS='';LS.del('ipohub_pass');VIEW=null;for(const k in CACHE)delete CACHE[k];ACC=[];ACC_T=0;login()}
+  if(!ok)return;PASS='';LS.del('ipohub_pass');forget();login()}
 
 /* ================= install, offline, pull to refresh ================= */
 const STANDALONE=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
