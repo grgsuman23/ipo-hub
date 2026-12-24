@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>IPO Hub</title>
-<meta name="theme-color" content="#0A2E66">
+<meta name="theme-color" content="#0C4DA1">
 <meta name="description" content="Apply for IPOs from all your MeroShare accounts, track allotment and your portfolio">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -17,18 +17,18 @@
 <style>
 @font-face{font-family:"Archivo";src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 :root{
-  --ink:#0A2E66;--blue:#0C4DA1;--red:#ED1B24;--green:#0F8A4F;--amber:#B45309;
-  --bg:#EEF1F6;--surface:#FFFFFF;--line:#DCE2EC;--text:#13213A;--muted:#5E6B80;--faint:#E6EBF3;
+  --ink:#0C4DA1;--blue:#0C4DA1;--red:#ED1B24;--red-ink:#C4121A;--green:#0B7A45;--amber:#9A4A06;--on:#fff;
+  --bg:#F1F4F9;--surface:#FFFFFF;--line:#E1E7F0;--text:#101C33;--muted:#59667C;--faint:#E9EEF6;--cell:#D5DDEA;
   --blue-t:#E3ECFA;--red-t:#FDE7E8;--green-t:#E1F4EA;--amber-t:#FDF0DC;
-  --hero-text:#FFFFFF;--hero-muted:#AFC3E6;
-  --r-group:14px;--r-sheet:22px;
-  --tabh:64px;
+  --hero-text:#FFFFFF;--hero-muted:#C9DAF5;--hup:#7BF0B6;--hdn:#FFC2C4;
+  --r-group:18px;--r-sheet:24px;
+  --tabh:62px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --ink:#0A1A38;--blue:#6E9CF2;--red:#FF5C62;--green:#3FCF8A;--amber:#F2B45A;
-    --bg:#0B1424;--surface:#142038;--line:#22314F;--text:#E6ECF5;--muted:#8C9AB3;--faint:#1B2944;
+    --ink:#0F2A57;--blue:#86AEF7;--red:#ED1B24;--red-ink:#FF8186;--green:#4BD694;--amber:#F2B45A;--on:#0B1424;
+    --bg:#0A1221;--surface:#131E34;--line:#22304B;--text:#E8EDF6;--muted:#97A5BE;--faint:#1C2942;--cell:#33435F;
     --blue-t:#1C2E52;--red-t:#3A1C26;--green-t:#163528;--amber-t:#3A2C17;
     --hero-muted:#8EA6D3;
     color-scheme:dark;
@@ -42,7 +42,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
 .num{font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 82}
-.up{color:var(--green)}.dn{color:var(--red)}.mu{color:var(--muted)}
+.up{color:var(--green)}.dn{color:var(--red-ink)}.mu{color:var(--muted)}
 .app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 24px)}
 
 /* ---------- app bar ---------- */
@@ -62,10 +62,10 @@ button{cursor:pointer}
 .hero .v{font-size:40px;line-height:1.05;font-weight:700;font-variation-settings:"wdth" 72;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .hero .v small{font-size:20px;font-weight:600;color:var(--hero-muted);margin-right:4px}
 .hero .chg{margin-top:6px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-.hero .chg.up{color:#5FE3A1}.hero .chg.dn{color:#FF8A8E}
+.hero .chg.up{color:var(--hup)}.hero .chg.dn{color:var(--hdn)}
 .hero .meta{display:flex;gap:18px;margin-top:12px;font-size:13px;color:var(--hero-muted)}
 .hero .meta b{display:block;color:var(--hero-text);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;font-variation-settings:"wdth" 82}
-.hero .meta b.up{color:#5FE3A1}.hero .meta b.dn{color:#FF8A8E}
+.hero .meta b.up{color:var(--hup)}.hero .meta b.dn{color:var(--hdn)}
 .spark{display:block;width:100%;height:64px;margin-top:12px}
 .spark-l{display:flex;justify-content:space-between;font-size:11px;color:var(--hero-muted);font-variant-numeric:tabular-nums}
 
@@ -102,7 +102,7 @@ button.row:active,label.row:active{background:var(--faint)}
 @media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#0B1424}}
 .chip .n{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
 .pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;white-space:nowrap}
-.p-g{background:var(--green-t);color:var(--green)}.p-r{background:var(--red-t);color:var(--red)}
+.p-g{background:var(--green-t);color:var(--green)}.p-r{background:var(--red-t);color:var(--red-ink)}
 .p-a{background:var(--amber-t);color:var(--amber)}.p-b{background:var(--blue-t);color:var(--blue)}.p-n{background:var(--faint);color:var(--muted)}
 
 /* buttons */
@@ -165,7 +165,7 @@ button.row:active,label.row:active{background:var(--faint)}
 .note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-group);font-size:14px;margin-bottom:10px}
 .note svg{width:18px;height:18px;flex-shrink:0;margin-top:1px}
 .note.warn{background:var(--amber-t);color:var(--amber)}
-.note.err{background:var(--red-t);color:var(--red)}
+.note.err{background:var(--red-t);color:var(--red-ink)}
 .note.info{background:var(--blue-t);color:var(--blue)}
 .note .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .empty{text-align:center;padding:42px 20px;color:var(--muted)}
@@ -203,7 +203,7 @@ button.row:active,label.row:active{background:var(--faint)}
 .sheet .lead{color:var(--muted);margin:0 0 14px;font-size:14px}
 .sheet .acts{display:flex;gap:10px;margin-top:16px}
 .sheet .acts .btn{flex:1}
-.sheet .serr{color:var(--red);font-size:14px;margin-top:10px;min-height:1px}
+.sheet .serr{color:var(--red-ink);font-size:14px;margin-top:10px;min-height:1px}
 .kv .row{min-height:46px;padding:10px 14px}
 .kv .row .k{flex:1;color:var(--muted);font-size:14px}
 .kv .row .val{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
@@ -227,11 +227,166 @@ button.row:active,label.row:active{background:var(--faint)}
 .login input:focus{border-color:#fff}
 .login details{margin:14px 0 18px;color:var(--hero-muted);font-size:13px}
 .login details input{font-size:13px;padding:10px;margin-top:8px}
-.login .msg{min-height:22px;margin-top:12px;font-size:14px;color:#FF8A8E}
+.login .msg{min-height:22px;margin-top:12px;font-size:14px;color:var(--hdn)}
 .login .btn-red{width:100%}
 
+/* ================= 3.0 look ================= */
+.app{max-width:none}
+.appbar{padding:0;background:var(--ink)}
+.barrow{position:sticky;top:0;z-index:15;background:var(--ink);color:var(--hero-text);padding:calc(env(safe-area-inset-top) + 8px) 8px 8px 18px;min-height:56px}
+.barrow h1{font-size:24px;font-weight:750;font-variation-settings:"wdth" 92;letter-spacing:-.015em}
+.appbar .in,main{max-width:1040px;margin:0 auto}
+.appbar .in{padding:4px 18px 20px}
+.appbar{margin-top:-1px}
+.row .s.up,.row .s .up{color:var(--green)}.row .s.dn,.row .s .dn{color:var(--red-ink)}
+.sub{font-size:14px;margin:0}
+.ib{width:44px;height:44px}
+main{padding:16px 14px 0}
+.group{border:0;box-shadow:0 0 0 1px var(--line)}
+@media (prefers-color-scheme:light){.group{box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(16,28,51,.04)}}
+.row+.row{border-top:0}
+.row+.row::before{content:"";position:absolute;top:0;left:62px;right:0;height:1px;background:var(--line)}
+.row:not(:has(.av,.tile))+.row::before,.kv .row+.row::before{left:14px}
+.sec{font-size:15px;font-weight:700;color:var(--text);margin:26px 4px 10px;letter-spacing:-.005em}
+.av{background:var(--blue-t);color:var(--blue);font-size:12.5px}
+.btn{border-radius:14px;min-height:48px;transition:transform .12s ease-out}
+.btn:active:not([disabled]),.sbtn:active,.chip:active,.pick:active{transform:scale(.97)}
+.btn-blue{color:var(--on)}
+.sbtn{min-height:36px;border-radius:11px}
+.chip{min-height:38px}
+.chip[aria-pressed="true"]{color:var(--on)}
+.pill{padding:3px 10px}
+.empty{padding:64px 24px}
+
+/* scrip tile */
+.tile{width:46px;height:46px;border-radius:13px;background:var(--blue);color:var(--on);display:grid;place-items:center;flex-shrink:0;font-weight:700;font-size:12px;font-variation-settings:"wdth" 64;letter-spacing:.01em;overflow:hidden}
+.tile.sm{width:38px;height:38px;border-radius:11px;font-size:11px;background:var(--blue-t);color:var(--blue)}
+
+/* one square per account */
+.strip{display:flex;gap:3px;height:20px}
+.strip i,.key i{flex:1 1 0;max-width:24px;border-radius:5px;display:block;position:relative;background:var(--cell)}
+.mx i{display:inline-block;background:var(--cell)}
+.key i{flex:none;width:14px;height:14px;border-radius:4px;display:inline-block}
+.c-a{background:var(--green)!important}
+.c-d{background:var(--blue)!important}
+.c-t{background:transparent!important;box-shadow:inset 0 0 0 2px var(--blue)}
+.c-p{background:transparent!important;box-shadow:inset 0 0 0 2px var(--amber)}
+.c-r{background:var(--red)!important}
+.c-r::after{content:"";position:absolute;inset:0;margin:auto;width:50%;height:2px;border-radius:1px;background:#fff}
+.c-x{background:var(--faint)!important}
+.key{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key b{color:var(--text);font-variant-numeric:tabular-nums}
+
+/* attention bar */
+.attn{display:flex;align-items:center;gap:10px;width:100%;border:0;text-align:left;background:var(--surface);box-shadow:0 0 0 1px var(--line);border-radius:14px;padding:11px 12px;margin-bottom:12px;font-size:14px;font-weight:600;min-height:46px}
+.attn .n{min-width:22px;height:22px;border-radius:11px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;padding:0 6px}
+.attn.am .n{background:var(--amber-t);color:var(--amber)}
+.attn span:nth-child(2){flex:1}
+.attn svg{width:16px;height:16px;color:var(--muted);flex-shrink:0}
+
+/* account picker in the header */
+.pick{display:inline-flex;align-items:center;gap:8px;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:12px;padding:0 12px;min-height:40px;font-size:14px;font-weight:600;max-width:100%;margin-top:12px}
+.pick svg{width:16px;height:16px;transform:rotate(90deg);opacity:.8}
+.pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* cards */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+.chead{display:flex;gap:12px;align-items:center;padding:16px 14px 12px}
+.chead .main{flex:1;min-width:0}
+.chead h2{margin:0;font-size:17px;line-height:1.22;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.chead .s{font-size:13px;color:var(--muted);margin-top:3px}
+.cbody{padding:0 14px 14px}
+.issue{overflow:clip}
+.issue .row{min-height:52px;padding:7px 14px}
+.when{font-size:13px;font-weight:650}
+.dock{position:sticky;bottom:calc(var(--tabh) + env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line);padding:10px 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;z-index:4}
+.dock .btn{padding:0 8px;font-size:14.5px}
+.kit{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px 14px;font-size:14px}
+.step{border-radius:13px}
+.step span{min-width:78px}
+.bar2{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);min-height:46px}
+.bar2 button{border:0;background:none;color:var(--blue);font-weight:650;font-size:14px;padding:10px}
+label.row:has(.ck:checked){background:var(--blue-t)}
+label.row:has(.ck:checked) .av{background:var(--blue);color:var(--on)}
+.ck{width:26px;height:26px;border-color:var(--cell)}
+details.more>summary,details.co>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details.more>summary{display:flex;align-items:center;gap:8px;padding:12px 14px;font-size:14px;font-weight:600;color:var(--muted);border-top:1px solid var(--line);min-height:46px}
+details.more>summary svg,details.co>summary .chev{width:16px;height:16px;margin-left:auto;transition:transform .18s ease-out;color:var(--muted);flex-shrink:0}
+details.more[open]>summary svg,details.co[open]>summary .chev{transform:rotate(90deg)}
+details.co>summary:active,details.more>summary:active{background:var(--faint)}
+details.co .rows{border-top:1px solid var(--line)}
+.won{font-size:15px;font-weight:700;color:var(--green);white-space:nowrap}
+
+/* stats */
+.rate{display:flex;align-items:flex-end;gap:14px;padding-top:6px}
+.rate b{font-size:76px;line-height:.84;font-weight:750;font-variation-settings:"wdth" 68;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rate small{font-size:.5em;font-weight:650;margin-left:2px}
+.rate span{font-size:15px;line-height:1.35;color:var(--hero-muted);padding-bottom:2px;max-width:22ch}
+.mxw{overflow-x:auto;scrollbar-width:none}
+.mxw::-webkit-scrollbar{display:none}
+.mx{border-collapse:separate;border-spacing:0;font-size:13px;width:100%}
+.mx th,.mx td{padding:0;text-align:center;height:32px}
+.mx thead th{height:78px;vertical-align:bottom;padding-bottom:8px;font-weight:600;color:var(--muted)}
+.mx thead th span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-variation-settings:"wdth" 80}
+.mx td{min-width:32px}
+.mx tr>:first-child{position:sticky;left:0;background:var(--surface);text-align:left;padding:0 10px 0 14px;font-weight:600;max-width:150px;min-width:128px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:1}
+.mx tr>:last-child{text-align:right;padding-right:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.mx i{width:20px;height:20px;border-radius:6px;position:relative;vertical-align:middle}
+.mx tfoot td{border-top:1px solid var(--line);height:38px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.mx .no{width:5px;height:5px;border-radius:3px;background:var(--line)}
+
+/* portfolio */
+.hero{margin-top:0}
+.hero .v{font-size:52px;font-variation-settings:"wdth" 66;font-weight:750;letter-spacing:-.02em;line-height:.95;margin-top:6px}
+.hero .v small{font-size:20px;margin-right:6px;font-variation-settings:"wdth" 90}
+.hero .chg{margin-top:10px}
+.hero .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px;margin-top:16px;max-width:460px}
+.hero .meta b{font-size:18px;font-weight:700}
+.chart{position:relative;margin:18px -18px 0;touch-action:pan-y;cursor:crosshair}
+.spark{height:96px;margin:0}
+.chart .dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25);pointer-events:none}
+.chart .ln{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.4);pointer-events:none}
+.spark-l{font-size:12px;margin-top:6px}
+.movers{display:grid;grid-template-columns:1fr 1fr}
+.movers div{padding:13px 14px}
+.movers div+div{border-left:1px solid var(--line)}
+.movers small{display:block;font-size:13px;color:var(--muted)}
+.movers b{font-size:17px;font-variation-settings:"wdth" 86;font-variant-numeric:tabular-nums}
+.wt{height:4px;border-radius:2px;background:var(--faint);margin-top:7px;overflow:hidden}
+.wt i{display:block;height:100%;border-radius:2px;background:var(--blue)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--faint);border-radius:12px;padding:3px;margin-bottom:10px}
+.seg button{border:0;background:none;border-radius:9px;min-height:36px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(16,28,51,.14)}
+
+/* tab bar, sheet */
+.tab{font-size:11.5px;gap:2px}
+.tab .ico{width:58px}
+.tabs .in{max-width:640px}
+.sheet .acts:last-child{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--bg);margin:16px -16px calc(-16px - env(safe-area-inset-bottom));padding:12px 16px calc(16px + env(safe-area-inset-bottom));z-index:3}
+.sheet h2{letter-spacing:-.01em;text-wrap:balance}
+.login{background:var(--ink)}
+.login h1{font-size:40px;font-variation-settings:"wdth" 80;letter-spacing:-.02em}
+.login p{max-width:34ch}
+
+@media (hover:hover){button.row:hover,label.row:hover,details>summary:hover{background:var(--faint)}label.row:has(.ck:checked):hover{background:var(--blue-t)}}
+
+/* tablet and laptop: side rail instead of bottom bar */
+@media (min-width:760px){
+  :root{--tabh:0px}
+  .app{padding-left:92px;padding-bottom:40px}
+  .tabs{top:0;right:auto;width:92px;border-top:0;border-right:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 12px) 0 0}
+  .tabs .in{grid-template-columns:1fr;grid-auto-rows:68px;height:auto}
+  .barrow{padding-left:28px;padding-right:20px}.appbar .in{padding:4px 28px 24px}
+  main{padding:22px 28px 0}
+  .appbar .in,main{margin:0}
+  .toasts{bottom:24px}
+  .chart{margin-left:0;margin-right:0}
+  .sheet-wrap{align-items:center}.sheet{border-radius:var(--r-sheet)}.grab{display:none}.sheet{padding-top:20px}
+}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (min-width:600px){.app{padding-top:0}}
 </style>
 </head>
 <body>
@@ -262,7 +417,7 @@ const IC={
 
 /* ================= transport ================= */
 const DEFAULT_API='https://script.google.com/macros/s/AKfycbzDHBHyDzpZoTzg8AU0bddZJvRRmtJSBsNG6tK2_Hsg5_jIopyKCMBssCywzvqJbM0hGQ/exec';
-const APP_VERSION='2.0.5';
+const APP_VERSION='3.0';
 const CDSC_URL='https://iporesult.cdsc.com.np/';
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let API=LS.get('ipohub_api')||DEFAULT_API,PASS=LS.get('ipohub_pass')||'';
@@ -296,16 +451,27 @@ const pc=n=>n==null||!isFinite(n)?'–':(n>0?'+':n<0?'−':'')+Math.abs(n).toFix
 const cl=n=>n>0?'up':n<0?'dn':'mu';
 const vib=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
-const HUES=[[214,62],[262,45],[174,52],[24,70],[330,48],[140,40]];
-function av(label){let h=0;for(const c of String(label))h=(h*31+c.charCodeAt(0))>>>0;const [hu,sa]=HUES[h%HUES.length];
-  const ini=String(label).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-  const dark=matchMedia('(prefers-color-scheme:dark)').matches;
-  return `<span class="av" style="background:hsl(${hu} ${sa}% ${dark?24:92}%);color:hsl(${hu} ${sa}% ${dark?78:32}%)">${esc(ini)}</span>`}
+function av(label){
+  const ini=String(label).trim().split(/[\s_]+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  return `<span class="av">${esc(ini)}</span>`}
+const CHEV=IC.chev.replace('<svg','<svg class="chev"');
+const tile=(s,sm)=>`<span class="tile${sm?' sm':''}">${esc(String(s||'').slice(0,7))}</span>`;
+/* one square per account: a allotted, n not allotted, p pending, r rejected, d applied, t to apply, x unavailable */
+const strip=(cells,label)=>`<div class="strip" role="img" aria-label="${esc(label)}">${cells.map(c=>`<i class="c-${c}"></i>`).join('')}</div>`;
+const day=s=>{const d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})};
+let PROB={};
 const sk=(w,h=12)=>`<div class="sk" style="width:${w};height:${h}px"></div>`;
 function skeleton(n=4){return `<div class="sec">${sk('30%')}</div><div class="group">${Array.from({length:n},()=>`<div class="row">${'<span class="av" style="background:var(--faint)"></span>'}<div class="main" style="display:grid;gap:7px">${sk('55%',13)}${sk('35%',10)}</div>${sk('18%',13)}</div>`).join('')}</div>`}
 function empty(title,text,btn,act){return `<div class="empty"><h3>${esc(title)}</h3><p>${esc(text)}</p>${btn?`<button class="btn btn-blue" onclick="${act}">${esc(btn)}</button>`:''}</div>`}
 function note(kind,html,acts=''){return `<div class="note ${kind}">${kind==='info'?IC.info:IC.warn}<div>${html}${acts?`<div class="acts">${acts}</div>`:''}</div></div>`}
-const accErrs=l=>l.filter(x=>!x.ok).map(x=>note('err',`<b>${esc(x.label)}</b>: ${esc(x.error)}`)).join('');
+/* accounts MeroShare refused: one line on screen, details in a sheet */
+function accErrs(l){const bad=l.filter(x=>!x.ok);PROB={};bad.forEach(x=>PROB[x.label]=x.error);
+  return bad.length?`<button class="attn" onclick="probSheet()"><span class="n">${bad.length}</span><span>${bad.length===1?esc(bad[0].label)+' needs attention':'accounts need attention'}</span>${CHEV}</button>`:''}
+async function probSheet(){
+  const g={};Object.entries(PROB).forEach(([l,e])=>(g[e]=g[e]||[]).push(l));
+  const v=await sheet({title:plural(Object.keys(PROB).length,'account')+' to fix',lead:'These are left out until they work again. Tap one to update its details here.',
+    body:Object.entries(g).map(([e,ls])=>`<p style="margin:16px 4px 10px;font-size:14px">${esc(e)}</p><div class="group">${ls.map(l=>`<button class="row" data-l="${esc(l)}" onclick="SHEET.close({l:this.dataset.l})">${av(l)}<div class="main"><div class="t">${esc(l)}</div></div>${CHEV}</button>`).join('')}</div>`).join('')});
+  if(v&&v.l)accSheet(v.l)}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
 
 /* ================= toast & sheet ================= */
@@ -342,9 +508,9 @@ let DEFERRED=null;
 
 function shell(){
   $('#root').innerHTML=`<div class="app">
-   <header class="appbar"><div class="barrow"><h1 id="title"></h1>
+   <div class="barrow"><h1 id="title"></h1>
      <button class="ib" id="rf" aria-label="Refresh" onclick="refresh()">${IC.refresh}</button></div>
-     <div id="sub" class="sub"></div><div id="hero"></div></header>
+   <header class="appbar"><div class="in"><div id="sub" class="sub"></div><div id="hero"></div></div></header>
    <div class="offline" id="off" ${navigator.onLine?'hidden':''}>You are offline. Pull down to refresh once you reconnect.</div>
    <div class="ptr" id="ptr"></div>
    <main id="m"></main></div>
@@ -377,8 +543,10 @@ async function go(){
 window.addEventListener('unhandledrejection',e=>{if(e.reason instanceof AuthError){PASS='';LS.del('ipohub_pass');login(e.reason.message);return}toast(String(e.reason&&e.reason.message||e.reason),'err')});
 
 /* account filter chips (Results + Portfolio) */
-function accChips(){if(ACC.length<2)return '';
-  return `<div class="chips" role="group" aria-label="Account">${[['all','All accounts']].concat(ACC.map(a=>[a.label,a.label])).map(([k,l])=>`<button class="chip" aria-pressed="${FACC===k}" data-k="${esc(k)}" onclick="setFacc(this.dataset.k)">${esc(l)}</button>`).join('')}</div>`}
+const accPick=()=>ACC.length<2?'':`<button class="pick" onclick="pickAcc()"><span>${FACC==='all'?'All accounts':esc(FACC)}</span>${IC.chev}</button>`;
+async function pickAcc(){
+  const v=await sheet({title:'Show',body:`<div class="group">${['all'].concat(ACC.map(a=>a.label)).map(l=>`<button class="row" data-k="${esc(l)}" onclick="SHEET.close({k:this.dataset.k})">${l==='all'?`<span class="av">${ACC.length}</span>`:av(l)}<div class="main"><div class="t">${l==='all'?'All accounts':esc(l)}</div></div>${FACC===l?'<span class="pill p-b">Showing</span>':''}</button>`).join('')}</div>`,actions:[]});
+  if(v&&v.k)setFacc(v.k)}
 function setFacc(k){FACC=k;LS.set('ipohub_facc',k);({res:renderResults,pf:renderPf}[TAB]||(()=>{}))()}
 
 /* ================= Apply ================= */
@@ -402,23 +570,26 @@ function renderApply(){
   const l=Object.values(ISSUES),c3={todo:0,done:0};
   l.forEach(i=>Object.values(i.acc).forEach(a=>{if(APPLIED(a))c3.done++;else if(ELIG(a))c3.todo++}));
   const parts=[c3.todo&&`${c3.todo} can apply`,c3.done&&`${c3.done} applied`].filter(Boolean).join(', ');
-  setBar('Apply IPO',l.length?`${plural(l.length,'issue')} open${parts?': '+parts:''}`:'No issues open right now');
-  $('#m').innerHTML=installBanner()+accErrs(r)+(l.length?l.map(i=>{
-    const c=closesIn(i.closes);
-    const rows=ACC.map(a=>{const listed=a.label in i.acc,act=i.acc[a.label],can=listed&&ELIG(act);
-      const st=!listed?['Not listed','p-n']:APPLIED(act)?['Applied','p-g']:act==='apply'?['Not applied','p-a']:act==='reapply'?['Can reapply','p-r']:act===''?['Status unknown','p-n']:[act,'p-n'];
-      return `<label class="row${can?'':' dis'}">${av(a.label)}<div class="main"><div class="t">${esc(a.label)}</div><div class="s">${esc(a.kitta||10)} kitta by default</div></div>
-      <span class="pill ${st[1]}">${esc(st[0])}</span><input type="checkbox" class="ck" data-i="${i.id}" value="${esc(a.label)}" ${can?'':'disabled'} onchange="cnt(${i.id})" aria-label="Select ${esc(a.label)}"></label>`}).join('');
-    const nCan=canList(i.id).length;
-    return `<div class="group" style="margin-bottom:14px"><div class="ghead"><h2>${esc(i.company)}</h2>
-      <div class="s"><span>${esc(i.scrip)}</span><span>${esc([i.type,i.group].filter(Boolean).join(', '))}</span>${c?`<span class="pill ${c[1]}">${esc(c[0])}</span>`:''}<button class="sbtn" style="margin-left:auto" onclick="rawSheet(${i.id})">MeroShare details</button></div></div>
-      ${nCan?`<div class="row" style="min-height:44px;padding:8px 14px"><div class="main s" id="sel_${i.id}"></div><button class="sbtn" onclick="selAll(${i.id})" id="sa_${i.id}">Tick all</button></div>`:''}
-      ${rows}
-      ${nCan?`<div class="gfoot" style="display:grid;gap:10px">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><span class="s mu">Kitta per account</span><div class="step" role="group" aria-label="Kitta"><button onclick="kstep(${i.id},-10)" aria-label="Less">−</button><span id="kv_${i.id}"></span><button onclick="kstep(${i.id},10)" aria-label="More">+</button></div></div>
-        <button class="btn btn-red full" onclick="applySel(${i.id},'all')" id="aa_${i.id}">Apply from all ${plural(nCan,'account')}</button>
-        <button class="btn btn-soft full" onclick="applySel(${i.id},'sel')" id="ab_${i.id}"></button></div>`
-      :`<div class="gfoot s mu">${Object.values(i.acc).some(APPLIED)?'Every account that can apply has applied.':'None of your accounts can apply for this issue.'}</div>`}</div>`}).join('')
+  setBar('Apply IPO',l.length?`${plural(l.length,'issue')} open${parts?': '+parts:''}`:'');
+  const bad=accErrs(r);
+  $('#m').innerHTML=installBanner()+bad+(l.length?`<div class="cards">${l.map(i=>{
+    const c=closesIn(i.closes),can=canList(i.id),done=ACC.filter(a=>APPLIED(i.acc[a.label])).map(a=>a.label);
+    const rest=ACC.filter(a=>!can.includes(a.label)&&!done.includes(a.label)).map(a=>a.label);
+    const why=x=>PROB[x]?'Needs attention':i.acc[x]?'MeroShare says: '+i.acc[x]:'Not offered to this account';
+    const mini=(ls,sub)=>ls.map(x=>`<div class="row">${av(x)}<div class="main"><div class="t">${esc(x)}</div>${sub?`<div class="s">${esc(sub(x))}</div>`:''}</div></div>`).join('');
+    return `<div class="group issue"><div class="chead">${tile(i.scrip)}<div class="main"><h2>${esc(i.company)}</h2>
+       <div class="s">${esc([i.type,i.group].filter(Boolean).join(', '))}</div></div>
+       <button class="ib" style="color:var(--muted)" aria-label="MeroShare details" onclick="rawSheet(${i.id})">${IC.info}</button></div>
+      <div class="cbody">${strip([...done.map(()=>'d'),...can.map(()=>'t'),...rest.map(()=>'x')],`${done.length} applied, ${can.length} can apply`)}
+       <div style="display:flex;justify-content:space-between;gap:10px;margin-top:9px;font-size:13px"><span class="mu">${done.length} of ${done.length+can.length} applied</span>${c?`<span class="when ${c[1]==='p-r'?'dn':''}" ${c[1]==='p-a'?'style="color:var(--amber)"':''}>${esc(c[0])}</span>`:''}</div></div>
+      ${can.length?`<div><div class="kit"><span class="mu">Kitta per account</span><div class="step" role="group" aria-label="Kitta"><button onclick="kstep(${i.id},-10)" aria-label="Less">−</button><span id="kv_${i.id}"></span><button onclick="kstep(${i.id},10)" aria-label="More">+</button></div></div>
+       <div class="bar2"><span id="sel_${i.id}"></span><button onclick="selAll(${i.id})" id="sa_${i.id}">Tick all</button></div>
+       ${can.map(x=>{const a=ACC.find(y=>y.label===x),act=i.acc[x];return `<label class="row">${av(x)}<div class="main"><div class="t">${esc(x)}</div><div class="s">${esc(a.kitta||10)} kitta${act==='reapply'?', can reapply':act===''?', status not given':''}</div></div>
+         <input type="checkbox" class="ck" data-i="${i.id}" value="${esc(x)}" onchange="cnt(${i.id})" aria-label="Select ${esc(x)}"></label>`}).join('')}
+       <div class="dock"><button class="btn btn-soft" onclick="applySel(${i.id},'sel')" id="ab_${i.id}"></button><button class="btn btn-red" onclick="applySel(${i.id},'all')" id="aa_${i.id}">Apply from all ${can.length}</button></div></div>`
+      :`<div class="cbody mu" style="font-size:14px">${done.length?'Every account that can apply has applied.':'None of your accounts can apply for this issue.'}</div>`}
+      ${done.length?`<details class="more"><summary>${done.length} already applied${CHEV}</summary>${mini(done)}</details>`:''}
+      ${rest.length?`<details class="more"><summary>${rest.length} not available${CHEV}</summary>${mini(rest,why)}</details>`:''}</div>`}).join('')}</div>`
     :empty('No IPOs open right now','When a new issue opens for any of your accounts, it appears here.'));
   l.forEach(i=>{kshow(i.id);cnt(i.id)})}
 async function rawSheet(id){const i=ISSUES[id];if(!i)return;
@@ -427,10 +598,10 @@ async function rawSheet(id){const i=ISSUES[id];if(!i)return;
 const picked=id=>[...document.querySelectorAll(`.ck[data-i="${id}"]:checked`)].map(c=>c.value);
 const canList=id=>ACC.filter(a=>ISSUES[id]&&(a.label in ISSUES[id].acc)&&ELIG(ISSUES[id].acc[a.label])).map(a=>a.label);
 function cnt(id){const b=$('#ab_'+id);if(!b)return;const n=picked(id).length,tot=canList(id).length;
-  b.disabled=!n;b.textContent=n?`Apply from ${n} selected`:'Tick accounts to apply from selected';
-  $('#sel_'+id).textContent=`${n} of ${tot} ticked`;$('#sa_'+id).textContent=n===tot?'Untick all':'Tick all'}
+  b.disabled=!n;b.textContent=n?`Apply from ${n} ticked`:'Apply from ticked';
+  $('#sel_'+id).textContent=n?`${n} of ${tot} ticked`:'Tick accounts, or apply from all';$('#sa_'+id).textContent=n===tot?'Untick all':'Tick all'}
 function selAll(id){const on=picked(id).length!==canList(id).length;document.querySelectorAll(`.ck[data-i="${id}"]:not(:disabled)`).forEach(c=>c.checked=on);cnt(id)}
-function kshow(id){const e=$('#kv_'+id);if(e)e.textContent=KT[id]?KT[id]+' kitta':'Default kitta'}
+function kshow(id){const e=$('#kv_'+id);if(e)e.textContent=KT[id]?KT[id]:'Default'}
 function kstep(id,d){let v=(KT[id]||0)+d;if(v<10)v=null;KT[id]=v;kshow(id)}
 async function applySel(id,mode){
   const labels=mode==='all'?canList(id):picked(id),i=ISSUES[id];if(!labels.length)return;
@@ -439,7 +610,7 @@ async function applySel(id,mode){
   try{
     const dry=await some(labels,'applyIssue',id,k,true);
     const ok=dry.filter(x=>x.ok&&x.data.status==='dry-run').map(x=>x.label);
-    const list=`<div class="group">${dry.map(x=>{const good=x.ok&&x.data.status==='dry-run';
+    const list=`<div class="group">${dry.slice().sort((p,q)=>(p.ok&&p.data.status==='dry-run')-(q.ok&&q.data.status==='dry-run')).map(x=>{const good=x.ok&&x.data.status==='dry-run';
       return `<div class="row">${av(x.label)}<div class="main"><div class="t">${esc(x.label)}</div><div class="s" style="white-space:normal">${esc(x.ok?x.data.detail:x.error)}</div></div><span class="pill ${good?'p-g':'p-r'}">${good?'Ready':'Skipped'}</span></div>`}).join('')}</div>`;
     if(!ok.length){await sheet({title:'Nothing to apply',lead:'None of the selected accounts can apply for this issue.',body:list});return}
     const yes=await sheet({title:`Apply for ${i.company}?`,lead:`${plural(ok.length,'account')}, ${k?k+' kitta each':'each account’s default kitta'}. The amount is blocked in each account’s ASBA bank account.`,
@@ -462,8 +633,9 @@ function loadView(force){
   const p=VIEW_P=(async()=>{const per=await allNG('getResults');const v=await runNG('buildView',per);VIEW=v;VIEW_T=Date.now();return v})();
   p.then(()=>{if(VIEW_P===p)VIEW_P=null},()=>{if(VIEW_P===p)VIEW_P=null});
   return p}
-const RES_PILL={allotted:['Allotted','p-g'],not:['Not allotted','p-r'],pending:['Pending','p-a'],other:['Other','p-n']};
+const RES_PILL={allotted:['Allotted','p-g'],not:['Not allotted','p-n'],pending:['Pending','p-a'],other:['Other','p-n']};
 const STAGE={verified:'Verified',rejected:'Rejected',submitted:'Awaiting verification',cancelled:'Cancelled'};
+const CELL=r=>({allotted:'a',not:'n',pending:'p',rejected:'r'}[bucket(r)]||'x');
 const bucket=r=>r.stage==='rejected'?'rejected':r.cls==='other'?'other':r.cls;
 
 /* ================= Results ================= */
@@ -477,18 +649,24 @@ function renderResults(){
   const comps=v.companies.map(c=>({...c,rows:c.rows.filter(r=>FACC==='all'||r.label===FACC)})).filter(c=>c.rows.length);
   const allRows=comps.flatMap(c=>c.rows),n=k=>allRows.filter(r=>bucket(r)===k).length;
   const al=n('allotted'),nt=n('not');
-  setBar('Results',allRows.length?`${al} allotted, ${nt} not allotted, ${n('pending')} pending`:'');
-  const F=[['all','All',allRows.length],['pending','Pending',n('pending')],['allotted','Allotted',al],['not','Not allotted',nt],['rejected','Rejected',n('rejected')]];
-  const shown=comps.map(c=>({...c,rows:c.rows.filter(r=>RF==='all'||bucket(r)===RF)})).filter(c=>c.rows.length);
-  $('#m').innerHTML=accChips()+`<div class="chips" style="margin-top:10px" role="group" aria-label="Filter">${F.map(([k,l,c])=>`<button class="chip" aria-pressed="${RF===k}" onclick="RF='${k}';renderResults()">${l}<span class="n">${c}</span></button>`).join('')}</div>`+
-   `<div style="height:10px"></div>`+accErrs(v.errors.map(e=>({...e,ok:false})))+
-   (v.pubError?note('info','CDSC’s result site doesn’t accept requests from Google, so results come from MeroShare. If CDSC publishes first, open a pending row to check it there and record the result.'):'')+
-   (shown.length?shown.map(c=>`<div class="sec"><span>${esc(c.name)}</span>${v.pubError?'':c.published?'<span class="pill p-g">Result out</span>':'<span class="pill p-n">Not out yet</span>'}</div>
-     <div class="group">${c.rows.map(r=>{const p=r.stage==='rejected'?['Rejected','p-r']:RES_PILL[r.cls]||RES_PILL.other;
-      const subl=r.stage==='rejected'?(r.balance?'Insufficient bank balance':r.remark||'Rejected by bank'):STAGE[r.stage]+(r.src==='Manual'?', marked by you':'');
-      return `<button class="row" data-k="${esc(c.key)}" data-l="${esc(r.label)}" onclick="resSheet(this.dataset.k,this.dataset.l)">${av(r.label)}<div class="main"><div class="t">${esc(r.label)}</div><div class="s">${esc(subl)}</div></div>
-       <div class="end"><span class="pill ${p[1]}">${p[0]}</span>${r.cls==='allotted'?`<div class="s num up" style="margin-top:3px">${fmt(r.received)} kitta</div>`:''}</div>${IC.chev.replace('<svg','<svg class="chev"')}</button>`}).join('')}</div>`).join('')
-    :empty(v.companies.length?'Nothing matches this filter':'No applications yet',v.companies.length?'Try another filter or account.':'IPOs you apply for show up here with their allotment result.'))}
+  setBar('Results',allRows.length?`${al} allotted, ${nt} not allotted, ${n('pending')} pending`:'',accPick());
+  const F=[['all','All',allRows.length],['pending','Pending',n('pending')],['allotted','Allotted',al],['not','Not allotted',nt],['rejected','Rejected',n('rejected')]].filter(f=>f[2]||f[0]===RF);
+  const shown=comps.map(c=>({...c,all:c.rows,rows:c.rows.filter(r=>RF==='all'||bucket(r)===RF)})).filter(c=>c.rows.length);
+  const openAll=RF!=='all'||FACC!=='all',ORD={allotted:0,rejected:1,pending:2,other:3,not:4};
+  $('#m').innerHTML=accErrs(v.errors.map(e=>({...e,ok:false})))+
+   (F.length>2?`<div class="chips" style="margin-bottom:14px" role="group" aria-label="Filter">${F.map(([k,l,c])=>`<button class="chip" aria-pressed="${RF===k}" onclick="RF='${k}';renderResults()">${l}<span class="n">${c}</span></button>`).join('')}</div>`:'')+
+   (shown.length?`<div class="cards">${shown.map(c=>{const k=x=>c.all.filter(r=>bucket(r)===x).length,w=k('allotted'),pe=k('pending'),rj=k('rejected');
+     const cells=c.all.slice().sort((x,y)=>ORD[bucket(x)]-ORD[bucket(y)]).map(CELL);
+     const line=pe===c.all.length?'Waiting for the result':[w?`${w} of ${c.all.length} allotted`:pe?'':'None allotted',pe&&pe+' pending',rj&&rj+' rejected'].filter(Boolean).join(', ');
+     return `<details class="group co" ${openAll?'open':''}><summary><div class="chead">${tile(c.scrip)}<div class="main"><h2>${esc(c.name)}</h2><div class="s">${esc(line)}</div></div>${w?`<span class="won num">${fmt(c.all.reduce((t,r)=>t+(r.cls==='allotted'?+r.received||0:0),0))} kitta</span>`:''}${CHEV}</div>
+       <div class="cbody">${strip(cells,line)}</div></summary>
+     <div class="rows">${c.rows.slice().sort((x,y)=>ORD[bucket(x)]-ORD[bucket(y)]).map(r=>{const p=r.stage==='rejected'?['Rejected','p-r']:RES_PILL[r.cls]||RES_PILL.other;
+      const subl=r.stage==='rejected'?(r.balance?'Insufficient bank balance':r.remark||'Rejected by bank'):r.cls==='allotted'?fmt(r.received)+' kitta received':STAGE[r.stage]+(r.src==='Manual'?', marked by you':'');
+      return `<button class="row" data-k="${esc(c.key)}" data-l="${esc(r.label)}" onclick="resSheet(this.dataset.k,this.dataset.l)">${av(r.label)}<div class="main"><div class="t">${esc(r.label)}</div><div class="s">${esc(subl)}</div></div><span class="pill ${p[1]}">${p[0]}</span></button>`}).join('')}</div></details>`}).join('')}</div>
+     <div class="key" style="margin:18px 4px 0">${KEY}</div>`
+    :empty(v.companies.length?'Nothing matches this filter':'No applications yet',v.companies.length?'Try another filter or account.':'IPOs you apply for show up here with their allotment result.'))+
+   (v.pubError&&shown.length?'<p class="mu" style="font-size:13px;margin:14px 4px 0">Results come from MeroShare. If CDSC publishes first, open a pending account to check it there and record the result.</p>':'')}
+const KEY='<span><i class="c-a"></i>Allotted</span><span><i class="c-n"></i>Not allotted</span><span><i class="c-p"></i>Pending</span><span><i class="c-r"></i>Rejected</span>';
 async function resSheet(key,label){
   const c=VIEW.companies.find(x=>x.key===key),r=c&&c.rows.find(x=>x.label===label);if(!r)return;
   const p=r.stage==='rejected'?['Rejected','p-r']:RES_PILL[r.cls]||RES_PILL.other;
@@ -518,28 +696,21 @@ async function scrStats(my){
   if(!ACC.length){$('#m').innerHTML=empty('No accounts yet','Add a MeroShare account to see your allotment stats.','Add account',"sw('acc')");return}
   if(VIEW)renderStats();
   if(!VIEW||Date.now()-VIEW_T>120000){await loadView();if(my!==CUR)return;renderStats()}}
-function donut(a,n,p){const t=a+n+p,R=42,C=2*Math.PI*R;let off=0;
-  const seg=(v,col)=>{if(!v)return '';const len=v/t*C,s=`<circle r="${R}" cx="55" cy="55" fill="none" stroke="${col}" stroke-width="14" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 55 55)"/>`;off+=len;return s};
-  const rate=a+n?Math.round(a/(a+n)*100):0;
-  return `<svg viewBox="0 0 110 110" width="128" height="128" role="img" aria-label="Allotment ${rate}%"><circle r="${R}" cx="55" cy="55" fill="none" stroke="var(--faint)" stroke-width="14"/>${t?seg(a,'var(--green)')+seg(n,'var(--red)')+seg(p,'var(--amber)'):''}
-   <text x="55" y="54" text-anchor="middle" style="font-size:22px;font-weight:700;fill:var(--text);font-variation-settings:'wdth' 78">${rate}%</text><text x="55" y="70" text-anchor="middle" style="font-size:9.5px;fill:var(--muted)">allotted</text></svg>`}
-const sbar=(a,n,p)=>{const t=a+n+p||1;return `<div class="sbar"><i style="width:${a/t*100}%;background:var(--green)"></i><i style="width:${n/t*100}%;background:var(--red)"></i><i style="width:${p/t*100}%;background:var(--amber)"></i></div>`};
 function renderStats(){
-  const v=VIEW;if(!v||TAB!=='dash')return;const t=v.totals;
-  setBar('Stats',`${plural(t.applied,'application')} across ${plural(Object.keys(v.accounts).length,'account')}`);
-  const st=(val,l,c)=>`<div class="stat"><div class="v ${c||''}">${val}</div><div class="l">${l}</div></div>`;
-  $('#m').innerHTML=accErrs(v.errors.map(e=>({...e,ok:false})))+
-  `<div class="group"><div class="donut-wrap">${donut(t.allotted,t.not,t.pending)}<div class="legend">
-    <div><i style="background:var(--green)"></i>Allotted<b>${t.allotted}</b></div><div><i style="background:var(--red)"></i>Not allotted<b>${t.not}</b></div><div><i style="background:var(--amber)"></i>Pending<b>${t.pending}</b></div></div></div></div>
+  const v=VIEW;if(!v||TAB!=='dash')return;const t=v.totals,dr=t.allotted+t.not,rate=dr?Math.round(t.allotted/dr*100):null;
+  setBar('Stats','',`<div class="rate"><b>${rate==null?'–':rate+'<small>%</small>'}</b><span>${dr?`${t.allotted} of ${plural(dr,'draw')} won, ${fmt(t.kitta)} kitta allotted`:'No results out yet'}</span></div>`);
+  const st=(l,val,c)=>`<div class="row" style="min-height:48px"><span class="main">${l}</span><b class="num ${c||''}">${val}</b></div>`;
+  const labs=Object.entries(v.accounts).filter(([k,a])=>a.applied).sort((x,y)=>y[1].kitta-x[1].kitta).map(x=>x[0]),cs=v.companies;
+  $('#m').innerHTML=accErrs(v.errors.map(e=>({...e,ok:false})))+(labs.length?`
+  <div class="sec" style="margin-top:4px">Every account, every IPO</div>
+  <div class="group"><div class="mxw"><table class="mx"><thead><tr><th scope="col" style="z-index:2">Account</th>${cs.map(c=>`<th scope="col"><span>${esc(c.scrip)}</span></th>`).join('')}<th scope="col">Kitta</th></tr></thead>
+   <tbody>${labs.map(l=>`<tr><th scope="row">${esc(l)}</th>${cs.map(c=>{const r=c.rows.find(x=>x.label===l);if(!r)return '<td><i class="no"></i></td>';
+     const nm=r.stage==='rejected'?'Rejected':(RES_PILL[r.cls]||RES_PILL.other)[0];return `<td data-k="${esc(c.key)}" data-l="${esc(l)}" onclick="resSheet(this.dataset.k,this.dataset.l)"><i class="c-${CELL(r)}" role="img" aria-label="${nm}"></i></td>`}).join('')}<td>${v.accounts[l].kitta||''}</td></tr>`).join('')}</tbody>
+   <tfoot><tr><td>Allotted</td>${cs.map(c=>{const n=c.rows.filter(r=>r.cls==='allotted').length,d=c.rows.some(r=>r.cls==='allotted'||r.cls==='not');return `<td>${d?n:'–'}</td>`}).join('')}<td>${fmt(t.kitta)}</td></tr></tfoot></table></div></div>
+  <div class="key" style="margin:12px 4px 0">${KEY}</div>
   <div class="sec">Applications</div>
-  <div class="group stats">${st(t.applied,'Applied')}${st(fmt(t.kitta),'Kitta allotted','up')}${st(t.verified,'Verified by bank')}${st(t.submitted,'Awaiting verification')}${st(t.rejected,'Rejected',t.rejected?'dn':'')}${st(t.balance,'Rejected for low balance',t.balance?'dn':'')}</div>
-  <div class="sec">By account</div>
-  <div class="group">${Object.entries(v.accounts).map(([k,a])=>`<div class="row">${av(k)}<div class="main"><div class="t">${esc(k)}</div>
-    <div class="s">${a.allotted} of ${a.applied} allotted${a.rejected?`, ${a.rejected} rejected`:''}</div>${sbar(a.allotted,a.not,a.pending)}</div>
-    <div class="end"><div class="t num">${fmt(a.kitta)}</div><div class="s">kitta</div></div></div>`).join('')||'<div class="row mu">No accounts</div>'}</div>
-  <div class="sec">By company</div>
-  <div class="group">${v.companies.map(c=>{const n=k=>c.rows.filter(r=>r.cls===k&&r.stage!=='rejected').length,a=n('allotted'),x=n('not'),p=n('pending'),rj=c.rows.filter(r=>r.stage==='rejected').length;
-    return `<div class="row"><div class="main"><div class="t">${esc(c.name)}</div><div class="s">${a} allotted, ${x} not, ${p} pending${rj?`, ${rj} rejected`:''}</div>${sbar(a,x,p)}</div></div>`}).join('')||'<div class="row mu">No applications yet</div>'}</div>`}
+  <div class="group">${st('Applied',t.applied)}${st('Verified by bank',t.verified)}${st('Awaiting verification',t.submitted)}${st('Waiting for result',t.pending)}${st('Rejected',t.rejected,t.rejected?'dn':'')}${t.balance?st('Rejected for low balance',t.balance,'dn'):''}</div>`
+  :empty('No applications yet','Apply for an IPO and your results build up here.'))}
 
 /* ================= Portfolio ================= */
 const rchg=r=>r.prevValue==null?0:(r.value||0)-r.prevValue;
@@ -554,14 +725,17 @@ async function scrPortfolio(my){
     const [r,hist,wc]=await Promise.all([all('getPortfolio'),run('getHistory').catch(()=>[]),run('getWacc').catch(()=>({map:{},url:''}))]);
     if(my!==CUR)return;CACHE.pf={r,hist:hist||[],W:(wc&&wc.map)||{},url:(wc&&wc.url)||'',t:Date.now()};renderPf()}}
 function spark(h){
-  if(h.length<2)return `<div class="spark-l" style="margin-top:12px"><span>Value history builds up from daily snapshots.</span></div>`;
-  const W=320,H=64,P=3,vals=h.map(x=>x.total),min=Math.min(...vals),max=Math.max(...vals),rng=(max-min)||1;
-  const xy=h.map((x,i)=>[P+i*(W-2*P)/(h.length-1),H-P-(x.total-min)/rng*(H-2*P)]);
-  const line=xy.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
-  const up=vals[vals.length-1]>=vals[0],col=up?'#5FE3A1':'#FF8A8E';
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
-    <polygon points="${P},${H} ${line} ${W-P},${H}" fill="${col}" opacity=".14"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-    <div class="spark-l"><span>${esc(h[0].date)}</span><span>${plural(h.length,'day')}</span><span>${esc(h[h.length-1].date)}</span></div>`}
+  if(h.length<2)return `<div class="spark-l" style="margin-top:14px"><span>Save a snapshot each day to see your value over time.</span></div>`;
+  const W=320,H=96,vals=h.map(x=>x.total),min=Math.min(...vals),max=Math.max(...vals),rng=(max-min)||1;
+  const xy=h.map((x,i)=>[i*W/(h.length-1),H-10-(x.total-min)/rng*(H-22)]),line=xy.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),e=xy[xy.length-1];
+  return `<div class="chart" id="chart"><svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,${H} ${line} ${W},${H}" fill="#fff" opacity=".12"/><polyline points="${line}" fill="none" stroke="#fff" stroke-width="2.25" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg><span class="ln" hidden></span><span class="dot" style="left:100%;top:${e[1]}px" hidden></span></div>
+    <div class="spark-l"><span>${esc(day(h[0].date))}</span><span id="scrub"></span><span>${esc(day(h[h.length-1].date))}</span></div>`}
+/* slide a finger along the chart to read any day */
+function wireChart(h){const c=$('#chart');if(!c)return;const dot=c.querySelector('.dot'),ln=c.querySelector('.ln'),out=$('#scrub'),vals=h.map(x=>x.total),min=Math.min(...vals),rng=(Math.max(...vals)-min)||1;
+  const at=e=>{const b=c.getBoundingClientRect(),i=Math.max(0,Math.min(h.length-1,Math.round((e.clientX-b.left)/b.width*(h.length-1)))),x=i/(h.length-1)*b.width;
+    dot.hidden=ln.hidden=false;dot.style.left=ln.style.left=x+'px';dot.style.top=(96-10-(h[i].total-min)/rng*74)+'px';out.innerHTML=`<b style="color:#fff">${esc(day(h[i].date))}: ${rs(Math.round(h[i].total))}</b>`};
+  c.onpointerdown=at;c.onpointermove=at;c.onpointerleave=c.onpointercancel=()=>{dot.hidden=ln.hidden=true;out.textContent=''}}
 function pfModel(){
   const {r,W}=CACHE.pf,okA=r.filter(a=>a.ok);
   const A=okA.map(a=>({label:a.label,keys:a.data.keys,rows:a.data.rows.map(x=>{const w=W[a.label+'|'+String(x.scrip).trim().toUpperCase()]||null,cost=w?x.qty*w:null;
@@ -579,30 +753,36 @@ function renderPf(){
   const sorters={value:(a,b)=>b.value-a.value,day:(a,b)=>(b.dpct??-1e9)-(a.dpct??-1e9),ret:(a,b)=>(b.ret??-1e9)-(a.ret??-1e9),name:(a,b)=>String(a.scrip).localeCompare(b.scrip)};
   list.sort(sorters[PF_SORT]||sorters.value);
   const movers=list.filter(s=>s.dpct!=null&&HASPREV).slice().sort((a,b)=>b.dpct-a.dpct);
-  setBar('Portfolio',FACC==='all'?`${plural(list.length,'scrip')} across ${plural(A.length,'account')}`:esc(FACC),
-   `<div class="hero"><div class="v"><small>Rs</small>${fmt(Math.round(T.value))}</div>
+  setBar('Portfolio','',
+   `<div class="hero"><div class="sub">${plural(list.length,'scrip')}${FACC==='all'?' in '+plural(A.length,'account'):''}</div><div class="v"><small>Rs</small>${fmt(Math.round(T.value))}</div>
     <div class="chg ${HASPREV?cl(T.chg):''}">${HASPREV?`${sg(Math.round(T.chg))} today (${pc(T.pct)})`:'Day change unavailable'}</div>
     <div class="meta"><div>Invested<b>${hasP?rs(Math.round(P.cost)):'–'}</b></div><div>Total gain<b class="${hasP?cl(P.pnl):''}">${hasP?sg(Math.round(P.pnl)):'–'}</b></div><div>Return<b class="${hasP?cl(P.pnl):''}">${hasP?pc(P.pct):'–'}</b></div></div>
-    ${FACC==='all'?spark(hist):''}</div>`);
-  const holdRow=s=>`<button class="row" data-s="${esc(s.scrip)}" onclick="holdSheet(this.dataset.s)"><div class="main"><div class="t">${esc(s.scrip)}</div>
-    <div class="s">${fmt(s.qty)} sh${s.wacc?`, WACC ${fmt(s.wacc.toFixed(2))}`:', no WACC'}${FACC==='all'&&s.accts.length>1?`, ${s.accts.length} accounts`:''}</div></div>
-    <div class="end"><div class="t">${fmt(Math.round(s.value))}</div><div class="s num ${HASPREV?cl(s.dpct):''}">${HASPREV?pc(s.dpct):fmt(s.ltp)}</div></div>${IC.chev.replace('<svg','<svg class="chev"')}</button>`;
-  $('#m').innerHTML=accChips()+`<div style="height:10px"></div>`+accErrs(r)+
+    ${FACC==='all'?spark(hist):''}${accPick()}</div>`);
+  const top=Math.max(1,...list.map(s=>s.value));
+  const holdRow=s=>`<button class="row" data-s="${esc(s.scrip)}" onclick="holdSheet(this.dataset.s)">${tile(s.scrip,1)}<div class="main"><div class="t">${esc(s.name||s.scrip)}</div>
+    <div class="s num">${fmt(s.qty)} shares${s.ret!=null?`, <span class="${cl(s.ret)}">${pc(s.ret)} return</span>`:', add WACC'}</div><div class="wt"><i style="width:${Math.max(2,s.value/top*100)}%"></i></div></div>
+    <div class="end"><div class="t">${fmt(Math.round(s.value))}</div><div class="s num ${HASPREV?cl(s.dpct):''}">${HASPREV?pc(s.dpct):fmt(s.ltp)}</div></div></button>`;
+  const accRow=a=>{const g=agg(a.rows),q=pagg(a.rows);
+     return `<button class="row" data-k="${esc(a.label)}" onclick="setFacc(this.dataset.k);scrollTo(0,0)">${av(a.label)}<div class="main"><div class="t">${esc(a.label)}</div>
+      <div class="s num">${q.n?`<span class="${cl(q.pnl)}">${sg(Math.round(q.pnl))} gain</span>`:plural(g.n,'scrip')}</div></div>
+      <div class="end"><div class="t">${fmt(Math.round(g.value))}</div><div class="s num ${HASPREV?cl(g.chg):''}">${HASPREV?sg(Math.round(g.chg)):''}</div></div></button>`};
+  const AS=A.slice().sort((x,y)=>agg(y.rows).value-agg(x.rows).value),ic=(x,c)=>x.replace('<svg',`<svg style="width:22px;height:22px;margin:0 7px;color:var(--${c||'blue'})"`);
+  $('#m').innerHTML=accErrs(r)+
    (HASPREV?'':note('warn',`MeroShare didn’t send previous closing prices, so today’s change can’t be worked out. Fields received: ${esc((A[0]&&A[0].keys||[]).join(', '))}.`))+
-   (missing>0?note('warn',`${plural(missing,'holding')} ${missing===1?'has':'have'} no WACC, so ${missing===1?'it is':'they are'} left out of your gain. Tap a holding to add it, or fill them all in the sheet.`,
-     `<button class="sbtn" onclick="prepWacc(this)">${IC.sheet}List them in the sheet</button>${url?`<a class="sbtn" href="${esc(url)}" target="_blank" rel="noopener">${IC.ext}Open sheet</a>`:''}`):'')+
-   (movers.length>1?`<div class="group stats" style="margin-bottom:4px"><div class="stat"><div class="l">Best today</div><div class="v up" style="font-size:19px">${esc(movers[0].scrip)} ${pc(movers[0].dpct)}</div></div>
-     <div class="stat"><div class="l">Worst today</div><div class="v dn" style="font-size:19px">${esc(movers[movers.length-1].scrip)} ${pc(movers[movers.length-1].dpct)}</div></div></div>`:'')+
-   (FACC==='all'&&A.length>1?`<div class="sec">Accounts</div><div class="group">${A.map(a=>{const g=agg(a.rows),q=pagg(a.rows);
-     return `<button class="row" data-k="${esc(a.label)}" onclick="setFacc(this.dataset.k)">${av(a.label)}<div class="main"><div class="t">${esc(a.label)}</div>
-      <div class="s">${plural(g.n,'scrip')}${q.n?`, gain <span class="${cl(q.pnl)}">${sg(Math.round(q.pnl))}</span>`:''}</div></div>
-      <div class="end"><div class="t">${fmt(Math.round(g.value))}</div><div class="s num ${HASPREV?cl(g.chg):''}">${HASPREV?sg(Math.round(g.chg)):''}</div></div>${IC.chev.replace('<svg','<svg class="chev"')}</button>`}).join('')}</div>`:'')+
-   `<div class="sec"><span>Holdings</span></div>
-    <div class="chips" role="group" aria-label="Sort">${[['value','Value'],['day','Today'],['ret','Return'],['name','Name']].map(([k,l])=>`<button class="chip" aria-pressed="${PF_SORT===k}" onclick="PF_SORT='${k}';LS.set('ipohub_pfsort','${k}');renderPf()">${l}</button>`).join('')}</div><div style="height:8px"></div>
-    ${list.length?`<div class="group">${list.map(holdRow).join('')}</div>`:empty('No holdings','Shares in this demat account will show up here.')}
-   <div class="sec">Google Sheet</div>
-   <div class="group"><button class="row" onclick="snap(this)">${IC.download.replace('<svg','<svg style="width:22px;height:22px;color:var(--blue)"')}<div class="main"><div class="t">Save today’s snapshot</div><div class="s">Adds today’s values to the history line</div></div></button>
-   ${url?`<a class="row" href="${esc(url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${IC.sheet.replace('<svg','<svg style="width:22px;height:22px;color:var(--blue)"')}<div class="main"><div class="t">Open Google Sheet</div><div class="s">History, results and WACC tabs</div></div>${IC.ext.replace('<svg','<svg class="chev"')}</a>`:''}</div>`}
+   (missing>0?`<button class="attn am" onclick="waccHelp()"><span class="n">${missing}</span><span>${missing===1?'holding has':'holdings have'} no WACC yet</span>${CHEV}</button>`:'')+
+   (movers.length>1?`<div class="group movers"><div><small>Best today</small><b>${esc(movers[0].scrip)} <span class="${cl(movers[0].dpct)}">${pc(movers[0].dpct)}</span></b></div>
+     <div><small>Worst today</small><b>${esc(movers[movers.length-1].scrip)} <span class="${cl(movers[movers.length-1].dpct)}">${pc(movers[movers.length-1].dpct)}</span></b></div></div>`:'')+
+   `<div class="sec">Holdings</div>
+    ${list.length>1?`<div class="seg" role="group" aria-label="Sort">${[['value','Value'],['day','Today'],['ret','Return'],['name','Name']].map(([k,l])=>`<button aria-pressed="${PF_SORT===k}" onclick="PF_SORT='${k}';LS.set('ipohub_pfsort','${k}');renderPf()">${l}</button>`).join('')}</div>`:''}
+    ${list.length?`<div class="group">${list.map(holdRow).join('')}</div>`:empty('No holdings','Shares in this demat account will show up here.')}`+
+   (FACC==='all'&&A.length>1?`<div class="sec">Accounts</div><div class="group">${AS.slice(0,5).map(accRow).join('')}${AS.length>5?`<details class="more"><summary>${AS.length-5} more accounts${CHEV}</summary>${AS.slice(5).map(accRow).join('')}</details>`:''}</div>`:'')+
+   `<div class="sec">Google Sheet</div>
+   <div class="group"><button class="row" onclick="snap(this)">${ic(IC.download)}<div class="main"><div class="t">Save today’s snapshot</div><div class="s">Adds a point to the value chart</div></div></button>
+   ${url?`<a class="row" href="${esc(url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${ic(IC.sheet)}<div class="main"><div class="t">Open Google Sheet</div><div class="s">History, results and WACC tabs</div></div></a>`:''}</div>`;
+  if(FACC==='all')wireChart(hist)}
+async function waccHelp(){const {url}=CACHE.pf;
+  await sheet({title:'Add missing WACC',lead:'Holdings without a WACC are left out of your gain. Tap a holding to add one, or list them all in the WACC tab of your sheet and fill them in there.',
+   body:`<div style="display:grid;gap:10px"><button class="btn btn-soft full" onclick="prepWacc(this)">List them in the sheet</button>${url?`<a class="btn btn-plain full" href="${esc(url)}" target="_blank" rel="noopener">Open Google Sheet</a>`:''}</div>`})}
 async function holdSheet(scrip){
   const {list,HASPREV}=pfModel(),s=list.find(x=>x.scrip===scrip);if(!s)return;
   const kv=(k,v,c)=>`<div class="row"><span class="k">${k}</span><span class="val ${c||''}">${v}</span></div>`;
@@ -640,19 +820,21 @@ async function scrAccounts(my){
 function renderAcc(){
   if(TAB!=='acc')return;const st=CACHE.acc.st;
   setBar('Accounts',ACC.length?plural(ACC.length,'MeroShare account'):'');
-  $('#m').innerHTML=`<div class="sec">MeroShare accounts</div><div class="group">
-   ${ACC.map(a=>`<button class="row" data-l="${esc(a.label)}" onclick="accSheet(this.dataset.l)">${av(a.label)}<div class="main"><div class="t">${esc(a.label)}</div>
-     <div class="s">DP ${esc(a.dp_id)}, ${esc(a.bank_name)}, ${esc(a.kitta)} kitta</div></div>${IC.chev.replace('<svg','<svg class="chev"')}</button>`).join('')}
+  const L=ACC.slice().sort((x,y)=>!!PROB[y.label]-!!PROB[x.label]);
+  $('#m').innerHTML=`<div class="group">
+   ${L.map(a=>`<button class="row" data-l="${esc(a.label)}" onclick="accSheet(this.dataset.l)">${av(a.label)}<div class="main"><div class="t">${esc(a.label)}</div>
+     <div class="s">${esc(a.bank_name)}, ${esc(a.kitta)} kitta</div></div>${PROB[a.label]?'<span class="pill p-r">Fix login</span>':''}${CHEV}</button>`).join('')}
    <button class="row" onclick="accSheet(null)"><span class="av" style="background:var(--blue-t);color:var(--blue)">${IC.plus.replace('<svg','<svg style="width:18px;height:18px"')}</span><div class="main"><div class="t" style="color:var(--blue)">Add account</div></div></button></div>
   <div class="sec">Result alerts by email</div>
   <div class="group"><label class="row"><div class="main"><div class="t">Email me when results are out</div><div class="s">${st.enabled?'On, sent to '+esc(st.email):'Off'}</div></div>
    <span class="sw"><input type="checkbox" id="alt" ${st.enabled?'checked':''} onchange="toggleAlerts(this)"><i></i></span></label></div>
   <div class="sec">This app</div>
   <div class="group">
-   ${!STANDALONE()?`<button class="row" onclick="installHelp()">${IC.download.replace('<svg','<svg style="width:22px;height:22px;color:var(--blue)"')}<div class="main"><div class="t">Install on this phone</div><div class="s">Adds IPO Hub to your home screen</div></div></button>`:''}
-   <button class="row" onclick="logout()">${IC.lock.replace('<svg','<svg style="width:22px;height:22px;color:var(--red)"')}<div class="main"><div class="t">Lock app</div><div class="s">Asks for the passcode next time</div></div></button>
+   ${!STANDALONE()?`<button class="row" onclick="installHelp()">${IC.download.replace('<svg','<svg style="width:22px;height:22px;margin:0 7px;color:var(--blue)"')}<div class="main"><div class="t">Install on this phone</div><div class="s">Adds IPO Hub to your home screen</div></div></button>`:''}
+   <button class="row" onclick="logout()">${IC.lock.replace('<svg','<svg style="width:22px;height:22px;margin:0 7px;color:var(--red)"')}<div class="main"><div class="t">Lock app</div><div class="s">Asks for the passcode next time</div></div></button>
    <div class="row"><div class="main"><div class="t">Version</div></div><span class="mu">${APP_VERSION}</span></div></div>
   <p class="mu" style="font-size:12px;margin:12px 4px">Passwords, CRN and PIN stay in your Google Apps Script and are never sent to this phone.</p>`}
+const o_label=a=>a?a.label:'';
 async function accSheet(label){
   const a=label?ACC.find(x=>x.label===label):null,ed=!!a,keep=ed?'Leave blank to keep':'';
   const f=(id,l,type,val,ph,extra='')=>`<label class="field"><span>${l}</span><input id="${id}" type="${type}" value="${esc(val||'')}" placeholder="${esc(ph||'')}" ${extra}></label>`;
@@ -667,7 +849,7 @@ async function accSheet(label){
     if(!o.bank_name){sheetErr('Bank name is required.');return}
     if(o.kitta<10||o.kitta%10){sheetErr('Default kitta must be 10 or more, in tens.');return}
     await runNG('saveAccount',o);return 'saved'}});
-  const v=await sheet({title:ed?a.label:'Add account',lead:ed?'Only change what’s different. Blank password, CRN or PIN keeps the saved one.':'Use the same details you use on the MeroShare website.',
+  const v=await sheet({title:ed?a.label:'Add account',lead:ed?(PROB[a.label]?`<span class="dn">${esc(PROB[a.label])}</span>`:'Only change what’s different. Blank password, CRN or PIN keeps the saved one.'):'Use the same details you use on the MeroShare website.',
     body:`${f('f_label','Name in this app','text',ed?a.label:'','e.g. Sanam Gurung',ed?'readonly':'')}
      <div class="grid2">${f('f_dp','DP code','text',ed?a.dp_id:'','e.g. 14400','inputmode="numeric"')}${f('f_u','MeroShare username','text',ed?a.username:'','','autocomplete="off" autocapitalize="off"')}</div>
      ${f('f_p','MeroShare password','password','',keep,'autocomplete="new-password"')}
@@ -675,7 +857,7 @@ async function accSheet(label){
      <div class="grid2">${f('f_bank','Bank name contains','text',ed?a.bank_name:'','e.g. Machhapuchchhre')}${f('f_k','Default kitta','number',ed?a.kitta:10,'','inputmode="numeric" step="10" min="10"')}</div>
      ${ed?`<button class="sbtn" type="button" id="tlb" data-l="${esc(a.label)}" onclick="testLogin(this)">${IC.lock}Test login</button><div class="s mu" id="tlm" style="font-size:13px;margin-top:8px"></div>`:''}`,
     actions:acts});
-  if(v==='saved'){ACC_T=0;VIEW=null;delete CACHE.ipo;delete CACHE.pf;toast(ed?'Changes saved':'Account added');go()}
+  if(v==='saved'){delete PROB[o_label(a)];ACC_T=0;VIEW=null;delete CACHE.ipo;delete CACHE.pf;toast(ed?'Changes saved':'Account added');go()}
   if(v==='del'){const ok=await sheet({title:`Remove ${a.label}?`,lead:'Its saved login is deleted from your Apps Script. Results and WACC already in the sheet stay.',actions:[{label:'Cancel'},{label:'Remove',kind:'btn-red',value:true}]});
     if(ok){await runNG('deleteAccount',a.label);ACC_T=0;VIEW=null;delete CACHE.ipo;delete CACHE.pf;if(FACC===a.label)FACC='all';toast('Account removed');go()}}}
 async function testLogin(b){b.disabled=true;const m=$('#tlm');m.textContent='Logging in to MeroShare…';
